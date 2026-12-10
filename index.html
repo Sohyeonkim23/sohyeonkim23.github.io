@@ -306,7 +306,7 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
             <span class="item-year">Revision</span>
             <div class="item-body">
               <h3>Sex as Leisure View, Sexual Comfort, and Cybersex Repertoires with a Primary Partner, Known Non-Partner(s), and Stranger(s)</h3>
-              <p class="cite"><b>Kim, S.</b> &amp; Berdychevsky, L. · <i>Journal of Leisure Research</i> <span class="status">Under revision</span></p>
+              <p class="cite"><b>Kim, S.</b> &amp; Berdychevsky, L. <span class="status">Under revision</span></p>
             </div>
           </li>
         </ul>
@@ -426,7 +426,13 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
     if (cvDone && Math.abs(w - cvWidth) < 40) return;
     if (!window.pdfjsLib) { status.innerHTML = 'The preview could not load. <a href="assets/Kim_CV.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>.'; return; }
     cvDone = true; cvWidth = w;
-    pdfjsLib.getDocument("assets/Kim_CV.pdf").promise.then(function (pdf) {
+    // Always ask the server for the newest copy, so a replaced CV shows up right away.
+    fetch("assets/Kim_CV.pdf", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("CV not found");
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return pdfjsLib.getDocument({ data: buf }).promise;
+    }).then(function (pdf) {
       var dpr = Math.min(window.devicePixelRatio || 1, 2), jobs = [];
       for (var i = 1; i <= pdf.numPages; i++) jobs.push(pdf.getPage(i));
       return Promise.all(jobs).then(function (pages) {
@@ -449,6 +455,8 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(renderCV, 300); });
   window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); renderCV(); });
   renderCV();
+  // Point every CV link at the newest copy instead of one the browser saved earlier.
+  document.querySelectorAll('a[href="assets/Kim_CV.pdf"]').forEach(function (a) { a.href = "assets/Kim_CV.pdf?v=" + Date.now(); });
   show();
   renderCV();
 
