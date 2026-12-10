@@ -9,28 +9,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-/* Layout: one narrow reading column, a compact identity header with tab-style nav, four hash-routed views. */
+/* Layout: one narrow reading column, a compact identity header with tab-style nav, five hash-routed views. Single warm light theme. */
 :root {
-  --bg: #f5f7f8;
-  --surface: #ffffff;
-  --fg: #1a2226;
-  --muted: #59666d;
-  --line: #dbe1e4;
-  --accent: #1c6470;
-  --accent-soft: #e2eff1;
+  --bg: #f7f4ee;          /* warm paper */
+  --surface: #fffdf8;     /* lifted panels */
+  --fg: #2b2a25;          /* ink */
+  --muted: #6b685d;       /* secondary text */
+  --line: #e3ddd0;        /* hairlines */
+  --accent: #4b6946;      /* sage */
+  --accent-soft: #e6ecdd; /* sage wash */
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111619; --surface: #171d21; --fg: #e4e9eb; --muted: #97a3a9;
-    --line: #29333a; --accent: #7cc3cb; --accent-soft: #19292d; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #111619; --surface: #171d21; --fg: #e4e9eb; --muted: #97a3a9;
-  --line: #29333a; --accent: #7cc3cb; --accent-soft: #19292d; color-scheme: dark;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -92,6 +83,22 @@ section.view { padding-top: 2.25rem; display: grid; gap: 2.75rem; }
 .portrait-col .link-list { flex-direction: column; gap: .2rem; }
 .portrait-col .email { font-size: .82rem; word-break: break-all; }
 .email-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.icon-link { display: inline-flex; align-items: center; gap: .4rem; }
+.ico { width: 1.05rem; height: 1.05rem; flex: none; }
+.tag { display: inline-block; font: 500 .66rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: .25rem .4rem; margin-right: .45rem; vertical-align: .14em; }
+.wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+.card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.card:hover { border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-2px); } }
+.card-media { display: block; aspect-ratio: 4 / 3; background: var(--accent-soft); border-bottom: 1px solid var(--line); overflow: hidden; text-decoration: none; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.card-ph { display: flex; align-items: flex-end; height: 100%; padding: 1rem; font: 650 1.15rem/1.2 var(--display); color: var(--accent); }
+.card-body { display: grid; gap: .45rem; padding: .9rem 1rem 1.1rem; }
+.card-meta { display: flex; align-items: center; gap: .1rem; margin: 0; font: 400 .78rem/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.card h3 { font-size: 1rem; line-height: 1.35; }
+.card h3 a { color: var(--fg); text-decoration: none; }
+.card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.card-sub { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--muted); }
 .copy-btn {
   font: 500 .75rem/1 var(--mono); color: var(--accent); background: transparent;
   border: 1px solid var(--line); border-radius: 999px; padding: .3rem .6rem; cursor: pointer;
@@ -130,6 +137,9 @@ details p { margin: .6rem 0 0; padding: .9rem 1.1rem; background: var(--surface)
 .course-code { font-family: var(--mono); font-size: .88rem; color: var(--accent); margin-right: .35rem; }
 
 .cv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.cv-pages { display: grid; gap: 1rem; }
+.cv-pages canvas { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 3px rgba(43, 42, 37, .08); }
+.cv-status { margin: 0; padding: 2rem 1rem; text-align: center; color: var(--muted); font-size: .95rem; background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; }
 .cv-cta a.button { font: 500 .95rem/1 var(--display); background: var(--accent); color: var(--bg); padding: .7rem 1.1rem; border-radius: 999px; text-decoration: none; }
 
 footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); font: 400 .78rem/1.5 var(--mono); color: var(--muted); }
@@ -160,6 +170,7 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
     <nav aria-label="Main">
       <ul>
         <li><a href="#about" data-view="about">About</a></li>
+        <li><a href="#updates" data-view="updates">Updates</a></li>
         <li><a href="#research" data-view="research">Research</a></li>
         <li><a href="#teaching" data-view="teaching">Teaching</a></li>
         <li><a href="#cv" data-view="cv">CV</a></li>
@@ -182,9 +193,8 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
           <div class="contact-row">
             <span class="contact-label">Profiles</span>
             <span class="link-list">
-              <a href="https://scholar.google.com/citations?user=oZdnL7kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-              <a href="https://orcid.org/0009-0001-0138-518X" target="_blank" rel="noopener">ORCID</a>
-              <a href="assets/Kim_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+              <a class="icon-link" href="https://scholar.google.com/citations?user=oZdnL7kAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 7.5 10 3.5l8.5 4-8.5 4z"/><path d="M5 9.2v4.1c1.4 1.3 3.2 2 5 2s3.6-.7 5-2V9.2"/><path d="M18.5 7.5v4.5"/></svg>Google Scholar</a>
+              <a class="icon-link" href="https://orcid.org/0009-0001-0138-518X" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2"/><circle cx="7" cy="9" r="1.8"/><path d="M4.6 13.2c.5-1.3 1.3-1.9 2.4-1.9s1.9.6 2.4 1.9"/><path d="M12 8.5h3.5M12 11.5h3.5"/></svg>ORCID</a>
             </span>
           </div>
         </div>
@@ -224,10 +234,26 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
         </ul>
       </div>
 
+    </section>
+
+    <!-- UPDATES WALL
+         To add an update, copy one <li class="card"> ... </li> block, paste it at the TOP of the list, and edit it.
+         Put its picture in assets/updates/ and point the <img src="..."> at it.
+         For a card without a picture yet, use <span class="card-ph">Short label</span> in place of the <img>. -->
+    <section class="view" id="view-updates" data-view="updates" aria-label="Updates" hidden>
       <div class="block">
-        <div class="block-head"><h2>In the News</h2></div>
-        <ul class="rows">
-          <li class="row"><span class="row-when">Dec 2026</span><div class="row-what"><p><a href="https://news.illinois.edu/online-sexual-activities-positive-effects-often-overlooked/" target="_blank" rel="noopener">Online sexual activities’ positive effects often overlooked</a> <span class="sub">· Illinois News Bureau, University of Illinois Urbana-Champaign. Featuring Kim &amp; Berdychevsky (2025), <i>Leisure Sciences</i>.</span></p></div></li>
+        <div class="block-head"><h2>Updates</h2><span class="eyebrow">Media · Publications · Talks · Awards</span></div>
+        <ul class="wall">
+          <li class="card">
+            <a class="card-media" href="https://news.illinois.edu/online-sexual-activities-positive-effects-often-overlooked/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/updates/2026-12-news-bureau.jpg" alt="Sohyeon Kim and Dr. Liza Berdychevsky outside the College of Applied Health Sciences" width="1200" height="900" loading="lazy">
+            </a>
+            <div class="card-body">
+              <p class="card-meta"><span class="tag">Media</span><span>Dec 2026</span></p>
+              <h3><a href="https://news.illinois.edu/online-sexual-activities-positive-effects-often-overlooked/" target="_blank" rel="noopener">Online sexual activities’ positive effects often overlooked</a></h3>
+              <p class="card-sub">Illinois News Bureau features our research with Dr. Liza Berdychevsky, published in <i>Leisure Sciences</i> (2025).</p>
+            </div>
+          </li>
         </ul>
       </div>
     </section>
@@ -363,62 +389,14 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
       </div>
     </section>
 
-    <!-- CV -->
+    <!-- CV: shows assets/Kim_CV.pdf. To update, replace that file on GitHub (same name); the preview updates itself. -->
     <section class="view" id="view-cv" data-view="cv" aria-label="CV" hidden>
       <div class="cv-cta">
-        <a class="button" href="assets/Kim_CV.pdf" target="_blank" rel="noopener">Download full CV (PDF)</a>
-        <span class="muted" style="font-size:.95rem">Updated October 2026</span>
+        <a class="button" href="assets/Kim_CV.pdf" target="_blank" rel="noopener">Open CV (PDF)</a>
+        <span class="muted" style="font-size:.95rem">Opens in a new tab for downloading or printing.</span>
       </div>
-
-      <div class="block">
-        <div class="block-head"><h2>Education</h2></div>
-        <ul class="rows">
-          <li class="row"><span class="row-when">2027 (exp.)</span><div class="row-what"><p>Ph.D., Recreation, Sport and Tourism <span class="sub">· University of Illinois Urbana-Champaign</span></p></div></li>
-          <li class="row"><span class="row-when">2020</span><div class="row-what"><p>M.S., Leisure and Tourism Sciences <span class="sub">· Kyonggi University, South Korea</span></p></div></li>
-          <li class="row"><span class="row-when">2018</span><div class="row-what"><p>B.S., Tourism and Recreation; Sport Tourism <span class="sub">· Kyonggi University, South Korea</span></p></div></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <div class="block-head"><h2>Honors &amp; Awards</h2></div>
-        <ul class="rows">
-          <li class="row"><span class="row-when">2025</span><div class="row-what"><p>Allen V. Sapora Research Award <span class="sub">· Department of Recreation, Sport and Tourism, UIUC</span></p></div></li>
-          <li class="row"><span class="row-when">2024–2026</span><div class="row-what"><p>Conference Presentation Travel Award <span class="sub">· Department of Recreation, Sport and Tourism, UIUC</span></p></div></li>
-          <li class="row"><span class="row-when">2018–2019</span><div class="row-what"><p>Graduate Research Fellowship <span class="sub">· Kyonggi University</span></p></div></li>
-          <li class="row"><span class="row-when">2018</span><div class="row-what"><p>Best Paper Award, Graduate Student Research Paper Competition <span class="sub">· 84th Tourism Sciences Society of Korea (TOSOK) Seoul International Conference</span></p></div></li>
-          <li class="row"><span class="row-when">2018</span><div class="row-what"><p>Best Undergraduate Thesis Award <span class="sub">· Department of Tourism and Recreation, Kyonggi University</span></p></div></li>
-          <li class="row"><span class="row-when">2017</span><div class="row-what"><p>Second Prize, Public Big Data Competition (Data Visualization Track) <span class="sub">· National Information Society Agency (NIA), South Korea</span></p></div></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <div class="block-head"><h2>Research Experience</h2></div>
-        <ul class="rows">
-          <li class="row"><span class="row-when">2022–2023</span><div class="row-what"><p>Graduate Research Assistant <span class="sub">· UIUC, supervised by Dr. Liza Berdychevsky</span></p></div></li>
-          <li class="row"><span class="row-when">2018–2020</span><div class="row-what"><p>Graduate Research Assistant <span class="sub">· Kyonggi University, supervised by Dr. Won Seok Lee</span></p></div></li>
-          <li class="row"><span class="row-when">2017</span><div class="row-what"><p>Undergraduate Research Assistant <span class="sub">· Tourism Research Institute, Kyonggi University</span></p></div></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <div class="block-head"><h2>Service</h2></div>
-        <ul class="rows">
-          <li class="row"><span class="row-when">2025–2026</span><div class="row-what"><p>Ad-Hoc Reviewer, <i>Leisure Sciences</i></p></div></li>
-          <li class="row"><span class="row-when">2026</span><div class="row-what"><p>Abstract Reviewer, The Academy of Leisure Sciences (TALS) Conference</p></div></li>
-          <li class="row"><span class="row-when">2026</span><div class="row-what"><p>Awareness Month Committee Member <span class="sub">· Women’s Resources Center, UIUC</span></p></div></li>
-          <li class="row"><span class="row-when">2025</span><div class="row-what"><p>Moderator, The Academy of Leisure Sciences (TALS) Conference</p></div></li>
-          <li class="row"><span class="row-when">2025–2026</span><div class="row-what"><p>Ad-Hoc Judge, Undergraduate Research Symposium <span class="sub">· UIUC</span></p></div></li>
-          <li class="row"><span class="row-when">2025</span><div class="row-what"><p>Ad-Hoc Judge, IJAS State Exposition <span class="sub">· Illinois Junior Academy of Science</span></p></div></li>
-          <li class="row"><span class="row-when">2024–2025</span><div class="row-what"><p>Global Educator <span class="sub">· International Student and Scholar Services, UIUC</span></p></div></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <div class="block-head"><h2>Certificates</h2></div>
-        <ul class="rows">
-          <li class="row"><span class="row-when">2025</span><div class="row-what"><p>Community Engaged Scholar Certificate <span class="sub">· We CU, UIUC</span></p></div></li>
-          <li class="row"><span class="row-when">2024</span><div class="row-what"><p>Certificate in Foundations of Teaching <span class="sub">· CITL, UIUC</span></p></div></li>
-        </ul>
+      <div class="cv-pages" id="cv-pages" aria-label="CV preview">
+        <p class="cv-status" id="cv-status">Loading CV preview…</p>
       </div>
     </section>
   </main>
@@ -426,9 +404,11 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
   <footer>© 2026 Sohyeon Kim · Department of Recreation, Sport and Tourism, University of Illinois Urbana-Champaign</footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script>
 (function () {
-  var views = ["about", "research", "teaching", "cv"];
+  var views = ["about", "updates", "research", "teaching", "cv"];
   function show() {
     var name = (location.hash || "#about").slice(1);
     if (views.indexOf(name) === -1) name = "about";
@@ -437,8 +417,40 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
       if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
   }
-  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
+  // CV preview: draw each page of the PDF so it shows on every device, phones included.
+  var cvDone = false, cvWidth = 0;
+  function renderCV() {
+    var box = document.getElementById("cv-pages"), status = document.getElementById("cv-status");
+    if (!box || box.offsetParent === null) return;
+    var w = box.clientWidth;
+    if (cvDone && Math.abs(w - cvWidth) < 40) return;
+    if (!window.pdfjsLib) { status.innerHTML = 'The preview could not load. <a href="assets/Kim_CV.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>.'; return; }
+    cvDone = true; cvWidth = w;
+    pdfjsLib.getDocument("assets/Kim_CV.pdf").promise.then(function (pdf) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), jobs = [];
+      for (var i = 1; i <= pdf.numPages; i++) jobs.push(pdf.getPage(i));
+      return Promise.all(jobs).then(function (pages) {
+        var canvases = pages.map(function (page, i) {
+          var base = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: (w / base.width) * dpr });
+          var c = document.createElement("canvas");
+          c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+          c.setAttribute("role", "img"); c.setAttribute("aria-label", "CV page " + (i + 1) + " of " + pages.length);
+          page.render({ canvasContext: c.getContext("2d"), viewport: vp });
+          return c;
+        });
+        box.innerHTML = "";
+        canvases.forEach(function (c) { box.appendChild(c); });
+      });
+    }).catch(function () {
+      cvDone = false;
+      box.innerHTML = '<p class="cv-status">The preview could not load. <a href="assets/Kim_CV.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>.</p>';
+    });
+  }
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(renderCV, 300); });
+  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); renderCV(); });
+  renderCV();
   show();
+  renderCV();
 
 
   var btn = document.getElementById("copy-email");
@@ -454,5 +466,6 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line);
   });
 })();
 </script>
+
 
 </html>
